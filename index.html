@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1400">
+    <title>SOFT DAY</title>
+    <link rel="icon" href="./images/favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="./css/detail_02.css">
+</head>
+
+<body>
+    <header>
+        <a href="./index.html">
+            <img src="./images/logo.png" alt="로고" class="logo" width="350px">
+        </a>
+    </header>
+
+    <!-- 중앙 전체 -->
+    <div class="wrap">
+        <!-- 상품 주문창 -->
+        <div id="product">
+            <div class="img">
+                <img id="productImage" src="./images/produ.png" alt="선택한 제품 이미지" width="400px">
+            </div>
+            <div class="right">
+                <div class="border">
+                    <h1>SOFT DAY 릴랙스 오버핏 티셔츠</h1>
+                    <h2>19,900원</h2>
+
+                    <p>부드러운 코튼 터치와 탄탄한 실루엣으로 매일 편안하게 입는 
+                        <br>데일리 오버핏 티셔츠.
+                    </p>
+                </div>
+                <table class="selectbox">
+                    <tr>
+                        <th>제품선택</th>
+                        <td>
+                            <select name="option" id="productOption">
+                                <option value="*">옵션을 선택해 주세요.</option>
+                                <option value="oatmeal" data-image="./images/product_oatmeal.png">릴랙스 오버핏 티셔츠 오트밀 베이지</option>
+                                <option value="charcoal" data-image="./images/product_charcoal.png">릴랙스 오버핏 티셔츠 차콜 그레이</option>
+                                <option value="blue" data-image="./images/product_blue.png">릴랙스 오버핏 티셔츠 더스티 스카이 블루</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>수량</th>
+                        <td>
+                            <select name="number">
+                                <option value="*">옵션을 선택해 주세요.</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+                <ul class="order">
+                    <li><a href="#">장바구니</a></li>
+                    <li><a href="#">구매하기</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="detail_wrap">
+            <!-- 상세페이지 -->
+            <div class="main">
+                <img src="./images/page1.png" alt="page1">
+                <img src="./images/page2.png" alt="page2">
+                <img src="./images/page3.png" alt="page3">
+            </div>
+
+            <!-- 제품 정보 -->
+            
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <!-- <div class="footer">
+        <img src="./images/logo.png" alt="로고">
+    </div> -->
+
+    <!-- 탑버튼 -->
+    <a href="#" class="top_btn">
+        <img src="./images/top.png" alt="탑 버튼">
+    </a>
+
+    <script>
+        const productOption = document.getElementById('productOption');
+        const productImage = document.getElementById('productImage');
+        const defaultImage = './images/produ.png';
+
+        productOption.addEventListener('change', function () {
+            const selectedOption = this.options[this.selectedIndex];
+            productImage.src = selectedOption.dataset.image || defaultImage;
+            productImage.alt = selectedOption.value === '*'
+                ? '제품 기본 이미지'
+                : selectedOption.text + ' 이미지';
+        });
+    </script>
+
+</body>
+
+</html>
